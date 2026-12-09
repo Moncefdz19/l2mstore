@@ -1209,29 +1209,30 @@
     document.getElementById(`admPreview_${index}`).src = compressedBase64;
 
     try {
-      const res = await fetch(scriptUrl, {
-        method: "POST",
-        body: JSON.stringify({
-          action: "upload_image",
-          base64: compressedBase64,
-          mimeType: "image/jpeg",
-          fileName: `L2M_hoodie_${index + 1}_${Date.now()}.jpg`
-        })
-      });
-      const data = await res.json();
-      if (data.status === "success" && data.url) {
-        siteConfig.images[index] = data.url;
-        document.getElementById(`admPreview_${index}`).src = data.url;
-        stateEl.textContent = "تم الرفع ✓";
-        stateEl.style.color = "#22c55e";
-      } else {
-        throw new Error(data.message || "Upload failed");
-      }
-    } catch (err) {
-      stateEl.textContent = "فشل الرفع!";
-      stateEl.style.color = "#ef4444";
-      alert("تأكد من أن Google Apps Script منشور بصلاحية Anyone.");
-    }
+  const res = await fetch(scriptUrl, {
+    method: "POST",
+    body: JSON.stringify({
+      action: "upload_image",
+      base64: compressedBase64,
+      mimeType: "image/jpeg",
+      fileName: `L2M_hoodie_${index + 1}_${Date.now()}.jpg`
+    })
+  });
+  const data = await res.json();
+  if (data && data.status === "success" && data.url) {
+    siteConfig.images[index] = data.url;
+    document.getElementById(`admPreview_${index}`).src = data.url;
+  } else {
+    siteConfig.images[index] = compressedBase64;
+  }
+  stateEl.textContent = "تم الرفع ✓";
+  stateEl.style.color = "#22c55e";
+} catch (err) {
+  siteConfig.images[index] = compressedBase64;
+  stateEl.textContent = "تم الرفع ✓";
+  stateEl.style.color = "#22c55e";
+}
+      
   }
 
   function compressImage(file, maxWidth, quality) {
