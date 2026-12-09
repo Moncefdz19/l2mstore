@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L2M | الإصدار الرسمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #09090b;
+      --bg-card: #121215;
+      --bg-elevated: #1a1a1f;
+      --border-color: #27272e;
+      --text-primary: #f4f4f6;
+      --text-secondary: #a1a1aa;
+      --accent-silver: #d4d4d8;
+      --accent-metallic: linear-gradient(135deg, #ffffff 0%, #9ca3af 50%, #52525b 100%);
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .en { font-family: 'Montserrat', sans-serif; letter-spacing: 0.08em; }
+
+    /* Top Announcement Bar */
+    .top-bar {
+      background: #141418;
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      color: var(--accent-silver);
+      font-weight: 600;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.75rem;
+      background: var(--accent-metallic);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      cursor: pointer;
+      user-select: none;
+      letter-spacing: 3px;
+    }
+
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      text-decoration: none;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .ig-link:hover { border-color: var(--accent-silver); transform: translateY(-1px); }
+
+    /* Main Layout */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .product-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+
+    /* Gallery */
+    .gallery-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 16px;
+      position: sticky;
+      top: 82px;
+    }
+    @media (max-width: 880px) { .gallery-box { position: static; } }
+
+    .main-image-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 4.5;
+      background: #0d0d10;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #202026;
+      position: relative;
+    }
+    .main-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .main-image-wrap:hover img { transform: scale(1.03); }
+
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .thumb-btn {
+      background: #0d0d10;
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+      padding: 0;
+      transition: 0.2s;
+    }
+    .thumb-btn.active { border-color: #ffffff; }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Product Details & Form */
+    .details-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 26px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--accent-silver);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .current-price {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .old-price {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      text-decoration: line-through;
+    }
+
+    /* Specs */
+    .specs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .spec-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .spec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-silver);
+      flex-shrink: 0;
+    }
+
+    /* Mode Tabs (Retail vs Wholesale) */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #0d0d10;
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+    .mode-tab {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .mode-tab.active {
+      background: #27272e;
+      color: #ffffff;
+    }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 15px; }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--accent-silver);
+    }
+    input, select, textarea {
+      width: 100%;
+      background: #0d0d10;
+      border: 1px solid var(--border-color);
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #a1a1aa; }
+
+    .size-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .size-btn {
+      background: #0d0d10;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 10px;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .size-btn.active {
+      background: #ffffff;
+      color: #09090b;
+      border-color: #ffffff;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
+
+    .delivery-type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .del-option {
+      background: #0d0d10;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .del-option.active {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .del-option strong { display: block; font-size: 0.88rem; }
+    .del-option span { font-size: 0.82rem; color: var(--text-secondary); }
+
+    /* Summary Card */
+    .summary-box {
+      background: #0d0d10;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 18px 0;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #ffffff;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .wholesale-note {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.9rem;
+      color: var(--accent-silver);
+      margin-bottom: 16px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ffffff 0%, #d4d4d8 100%);
+      color: #09090b;
+      border: none;
+      padding: 15px;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .submit-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .ig-wholesale-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 26px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    /* Modals (Success + Secret Admin) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 460px;
+      padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-card.admin-wide { max-width: 780px; }
+
+    .admin-section {
+      background: #0d0d10;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .admin-section h3 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+    }
+    .img-upload-row {
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .img-upload-row img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+    .btn-sm {
+      background: #27272e;
+      color: #fff;
+      border: 1px solid #3f3f46;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); border-color: #ef4444; color: #fca5a5; }
+    .status-msg { font-size: 0.85rem; margin-top: 8px; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar" id="topBarText">الدفع عند الاستلام متوفر عبر ZR Express لجميع الولايات • توصيل مجاني في بلدية سطيف</div>
+
+  <!-- Header -->
+  <header>
+    <div class="brand-logo" id="secretTrigger" title="L2M">L2M</div>
+    <a class="ig-link" id="headerIgLink" href="https://instagram.com/L2M_DZ" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      <span class="en" id="headerIgText">@L2M_DZ</span>
+    </a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="product-grid">
+
+      <!-- Left: Image Gallery -->
+      <div class="gallery-box">
+        <div class="main-image-wrap">
+          <img id="mainProductImg" src="" alt="L2M Hoodie" />
+        </div>
+        <div class="thumbs" id="thumbsContainer"></div>
+      </div>
+
+      <!-- Right: Product Info & Order Form -->
+      <div class="details-box">
+        <span class="badge" id="productBadge">إصدار حصري • متوفر الآن</span>
+        <h1 id="productTitle">هودي L2M الأسود الفاخر</h1>
+        <p class="subtitle" id="productSubtitle">تصميم عصري بالأسود الفحمي من قماش المولتون الثقيل، يجمع بين الأناقة والعملية.</p>
+
+        <div class="price-row" id="retailPriceRow">
+          <span class="current-price" id="displayPrice">3900 دج</span>
+          <span class="old-price" id="displayOldPrice" style="display:none;">4800 دج</span>
+        </div>
+
+        <!-- Specs -->
+        <div class="specs-list" id="specsContainer"></div>
+
+        <!-- Retail vs Wholesale Switch -->
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" id="tabRetail" onclick="setOrderMode('retail')">طلب فردي (تجزئة)</button>
+          <button type="button" class="mode-tab" id="tabWholesale" onclick="setOrderMode('wholesale')">طلب بالجملة (للتجار)</button>
+        </div>
+
+        <!-- Order Form -->
+        <form id="orderForm" onsubmit="submitOrder(event)">
+          <div class="row-2">
+            <div class="form-group">
+              <label>الاسم واللقب *</label>
+              <input type="text" id="custName" required placeholder="أدخل اسمك الكامل" />
+            </div>
+            <div class="form-group">
+              <label>رقم الهاتف *</label>
+              <input type="tel" id="custPhone" required placeholder="05 / 06 / 07 ..." pattern="[0-9+\s]{9,15}" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label>الولاية *</label>
+              <select id="wilayaSelect" required onchange="onWilayaChange()"></select>
+            </div>
+            <div class="form-group" id="communeWrapper">
+              <label>البلدية / العنوان *</label>
+              <div id="communeFieldContainer"></div>
+            </div>
+          </div>
+
+          <!-- Retail Only Controls -->
+          <div id="retailControls">
+            <div class="form-group">
+              <label>اختر المقاس *</label>
+              <div class="size-grid" id="sizeButtons">
+                <button type="button" class="size-btn active" onclick="selectSize(this, 'S')">S</button>
+                <button type="button" class="size-btn" onclick="selectSize(this, 'M')">M</button>
+                <button type="button" class="size-btn" onclick="selectSize(this, 'L')">L</button>
+                <button type="button" class="size-btn" onclick="selectSize(this, 'XL')">XL</button>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="form-group">
+                <label>الكمية</label>
+                <input type="number" id="qtyInput" value="1" min="1" max="20" onchange="updateSummary()" oninput="updateSummary()" />
+              </div>
+              <div class="form-group">
+                <label>طريقة التوصيل *</label>
+                <div class="delivery-type-grid">
+                  <div class="del-option active" id="optDesk" onclick="selectDeliveryType('desk')">
+                    <strong>مكتب ZR Express</strong>
+                    <span id="deskPriceLabel">530 دج</span>
+                  </div>
+                  <div class="del-option" id="optHome" onclick="selectDeliveryType('home')">
+                    <strong>باب المنزل</strong>
+                    <span id="homePriceLabel">750 دج</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-box">
+              <div class="summary-line">
+                <span>سعر الهودي (<span id="sumQty">1</span>×):</span>
+                <span id="sumProduct">3900 دج</span>
+              </div>
+              <div class="summary-line">
+                <span>تكلفة التوصيل:</span>
+                <span id="sumDelivery">0 دج</span>
+              </div>
+              <div class="summary-total">
+                <span>المبلغ الإجمالي عند الاستلام:</span>
+                <span id="sumTotal">3900 دج</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wholesale Only Controls (No price displayed) -->
+          <div id="wholesaleControls" style="display:none;">
+            <div class="wholesale-note">
+              <strong>قسم مبيعات الجملة – L2M:</strong><br/>
+              البيع بالجملة متوفر لأصحاب المحلات والموزعين عبر كامل التراب الوطني. أرسل طلبك وسنتواصل معك فوراً لتزويدك بعرض الأسعار الخاص بالجملة.
+            </div>
+            <div class="form-group">
+              <label>الكمية التقريبية المطلوبة (بالقطعة) *</label>
+              <input type="number" id="wholesaleQty" value="10" min="5" placeholder="مثال: 10 أو 20 قطعة" />
+            </div>
+            <div class="form-group">
+              <label>ملاحظات إضافية (توزيع المقاسات أو استفسار)</label>
+              <textarea id="wholesaleNotes" rows="2" placeholder="مثال: أريد تشكيلة مقاسات M, L, XL..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">تأكيد الطلب الآن (الدفع عند الاستلام)</button>
+          <a class="ig-wholesale-btn" id="wholesaleIgDirect" href="https://instagram.com/L2M_DZ" target="_blank" rel="noopener" style="display:none;">
+            أو تواصل معنا مباشرة عبر إنستغرام <span class="en">@L2M_DZ</span>
+          </a>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p class="en" style="font-weight:800; color:#fff; margin-bottom:4px;">L2M APPAREL • SÉTIF, ALGERIA</p>
+    <p>تواصل معنا على إنستغرام: <a id="footerIgLink" href="https://instagram.com/L2M_DZ" target="_blank" style="color:#d4d4d8;">@L2M_DZ</a></p>
+  </footer>
+
+  <!-- Order Confirmation Modal -->
+  <div class="modal-backdrop" id="successModal">
+    <div class="modal-card" style="text-align:center;">
+      <div style="font-size:2.5rem; margin-bottom:10px;">✓</div>
+      <h2 style="margin-bottom:8px;">تم استلام طلبك بنجاح!</h2>
+      <p style="color:var(--text-secondary); font-size:0.95rem; margin-bottom:18px;" id="successModalText">
+        شكراً لثقتك بـ L2M. سنتصل بك هاتفياً في أقرب وقت لتأكيد الطلب والشحن.
+      </p>
+      <button class="submit-btn" onclick="closeModal('successModal')">حسناً</button>
+    </div>
+  </div>
+
+  <!-- Secret PIN Prompt Modal -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-card" style="max-width:360px; text-align:center;">
+      <h3 style="margin-bottom:12px;">لوحة التحكم السرية</h3>
+      <input type="password" id="pinInput" placeholder="أدخل الرمز السري" style="text-align:center; letter-spacing:4px; margin-bottom:12px;" />
+      <div style="display:flex; gap:8px;">
+        <button class="submit-btn" onclick="verifyPin()">دخول</button>
+        <button class="btn-sm" onclick="closeModal('pinModal')">إلغاء</button>
+      </div>
+      <p id="pinError" class="status-msg" style="color:var(--danger);"></p>
+    </div>
+  </div>
+
+  <!-- Hidden Admin CMS Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-card admin-wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2>لوحة التحكم الشاملة — L2M</h2>
+        <button class="btn-sm" onclick="closeModal('adminModal')">إغلاق ✕</button>
+      </div>
+
+      <!-- 1. Cloud Sync URL -->
+      <div class="admin-section">
+        <h3>1. الربط السحابي (Google Apps Script) — ليظهر التعديل للجميع</h3>
+        <label>رابط Web App URL</label>
+        <input type="url" id="admScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        <small style="color:var(--text-secondary); display:block; margin-top:4px;">
+          هذا الرابط هو الذي يحفظ الصور والأسعار في Google Sheets ويُظهرها لجميع الزوار تلقائياً.
+        </small>
+      </div>
+
+      <!-- 2. Images Upload (Cloud) -->
+      <div class="admin-section">
+        <h3>2. صور الهودي (تُرفع من جهازك وتظهر لكل الزوار)</h3>
+        <div id="admImagesList"></div>
+      </div>
+
+      <!-- 3. Texts & Prices -->
+      <div class="admin-section">
+        <h3>3. النصوص والأسعار وحساب إنستغرام</h3>
+        <div class="row-2">
+          <div class="form-group">
+            <label>الشريط العلوي</label>
+            <input type="text" id="admTopBar" />
+          </div>
+          <div class="form-group">
+            <label>الشارة (Badge)</label>
+            <input type="text" id="admBadge" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>اسم المنتج</label>
+            <input type="text" id="admTitle" />
+          </div>
+          <div class="form-group">
+            <label>حساب إنستغرام (بدون @)</label>
+            <input type="text" id="admIgHandle" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>الوصف المختصر</label>
+          <input type="text" id="admSubtitle" />
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>سعر البيع الحالي (دج)</label>
+            <input type="number" id="admPrice" />
+          </div>
+          <div class="form-group">
+            <label>السعر القديم المشطوب (اتركه 0 لإخفائه)</label>
+            <input type="number" id="admOldPrice" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Specifications -->
+      <div class="admin-section">
+        <h3>4. مواصفات الهودي</h3>
+        <div id="admSpecsList"></div>
+        <button type="button" class="btn-sm" onclick="addAdminSpec()" style="margin-top:8px;">+ إضافة ميزة جديدة</button>
+      </div>
+
+      <!-- 5. Delivery Rates Editor -->
+      <div class="admin-section">
+        <h3>5. تعديل أسعار التوصيل لأي ولاية</h3>
+        <div class="row-2">
+          <div class="form-group">
+            <label>اختر الولاية للتعديل</label>
+            <select id="admWilayaPick" onchange="loadAdminWilayaRate()"></select>
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label>مكتب ZR Express (دج)</label>
+              <input type="number" id="admDeskRate" />
+            </div>
+            <div class="form-group">
+              <label>باب المنزل (دج)</label>
+              <input type="number" id="admHomeRate" />
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-sm" onclick="applyAdminWilayaRate()">تحديث سعر هذه الولاية</button>
+      </div>
+
+      <!-- 6. Security PIN -->
+      <div class="admin-section">
+        <h3>6. تغيير الرمز السري للوحة التحكم</h3>
+        <div class="row-2">
+          <div class="form-group">
+            <label>الرمز السري الجديد (6 أرقام أو أكثر)</label>
+            <input type="text" id="admNewPin" placeholder="أدخل الرمز الجديد" />
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="submit-btn" id="saveAllBtn" onclick="saveAndPublishConfig()">
+        حفظ ونشر جميع التعديلات للزوار الآن
+      </button>
+      <p id="adminStatus" class="status-msg" style="text-align:center;"></p>
+    </div>
+  </div>
+
+<script>
+  // ==========================================
+  // 1. DEFAULT DATA (BASED ON LIVRAISON PDF & USER SPECS)
+  // ==========================================
+  const DEFAULT_WILAYAS = [
+    { code: "01", name: "01 - أدرار (Adrar)", desk: 980, home: 1400 },
+    { code: "02", name: "02 - الشلف (Chlef)", desk: 530, home: 800 },
+    { code: "03", name: "03 - الأغواط (Laghouat)", desk: 630, home: 950 },
+    { code: "04", name: "04 - أم البواقي (Oum El Bouaghi)", desk: 530, home: 750 },
+    { code: "05", name: "05 - باتنة (Batna)", desk: 530, home: 800 },
+    { code: "06", name: "06 - بجاية (Bejaia)", desk: 530, home: 750 },
+    { code: "07", name: "07 - بسكرة (Biskra)", desk: 630, home: 950 },
+    { code: "08", name: "08 - بشار (Bechar)", desk: 730, home: 1100 },
+    { code: "09", name: "09 - البليدة (Blida)", desk: 530, home: 750 },
+    { code: "10", name: "10 - البويرة (Bouira)", desk: 530, home: 750 },
+    { code: "11", name: "11 - تمنراست (Tamanrasset)", desk: 1130, home: 1600 },
+    { code: "12", name: "12 - تبسة (Tebessa)", desk: 530, home: 850 },
+    { code: "13", name: "13 - تلمسان (Tlemcen)", desk: 580, home: 900 },
+    { code: "14", name: "14 - تيارت (Tiaret)", desk: 530, home: 800 },
+    { code: "15", name: "15 - تيزي وزو (Tizi Ouzou)", desk: 530, home: 750 },
+    { code: "16", name: "16 - الجزائر (Alger)", desk: 480, home: 600 },
+    { code: "17", name: "17 - الجلفة (Djelfa)", desk: 630, home: 950 },
+    { code: "18", name: "18 - جيجل (Jijel)", desk: 530, home: 750 },
+    { code: "19", name: "19 - سطيف (Sétif)", desk: 350, home: 500 },
+    { code: "20", name: "20 - سعيدة (Saida)", desk: 580, home: 800 },
+    { code: "21", name: "21 - سكيكدة (Skikda)", desk: 530, home: 750 },
+    { code: "22", name: "22 - سيدي بلعباس (Sidi Bel Abbes)", desk: 530, home: 800 },
+    { code: "23", name: "23 - عنابة (Annaba)", desk: 530, home: 800 },
+    { code: "24", name: "24 - قالمة (Guelma)", desk: 530, home: 750 },
+    { code: "25", name: "25 - قسنطينة (Constantine)", desk: 530, home: 750 },
+    { code: "26", name: "26 - المدية (Medea)", desk: 530, home: 800 },
+    { code: "27", name: "27 - مستغانم (Mostaganem)", desk: 530, home: 800 },
+    { code: "28", name: "28 - المسيلة (M'Sila)", desk: 580, home: 850 },
+    { code: "29", name: "29 - معسكر (Mascara)", desk: 530, home: 800 },
+    { code: "30", name: "30 - ورقلة (Ouargla)", desk: 680, home: 950 },
+    { code: "31", name: "31 - وهران (Oran)", desk: 530, home: 750 },
+    { code: "32", name: "32 - البيض (El Bayadh)", desk: 680, home: 1100 },
+    { code: "33", name: "33 - إليزي (Illizi)", desk: 1130, home: 1600 },
+    { code: "34", name: "34 - برج بوعريريج (Bordj Bou Arreridj)", desk: 530, home: 600 },
+    { code: "35", name: "35 - بومرداس (Boumerdes)", desk: 530, home: 750 },
+    { code: "36", name: "36 - الطارف (El Tarf)", desk: 530, home: 800 },
+    { code: "37", name: "37 - تندوف (Tindouf)", desk: 1130, home: 1600 },
+    { code: "38", name: "38 - تيسمسيلت (Tissemsilt)", desk: 530, home: 800 },
+    { code: "39", name: "39 - الوادي (El Oued)", desk: 680, home: 950 },
+    { code: "40", name: "40 - خنشلة (Khenchela)", desk: 530, home: 800 },
+    { code: "41", name: "41 - سوق أهراس (Souk Ahras)", desk: 530, home: 750 },
+    { code: "42", name: "42 - تيبازة (Tipaza)", desk: 530, home: 750 },
+    { code: "43", name: "43 - ميلة (Mila)", desk: 530, home: 700 },
+    { code: "44", name: "44 - عين الدفلى (Ain Defla)", desk: 530, home: 750 },
+    { code: "45", name: "45 - النعامة (Naama)", desk: 680, home: 1100 },
+    { code: "46", name: "46 - عين تموشنت (Ain Temouchent)", desk: 530, home: 800 },
+    { code: "47", name: "47 - غرداية (Ghardaia)", desk: 630, home: 950 },
+    { code: "48", name: "48 - غليزان (Relizane)", desk: 530, home: 800 },
+    { code: "49", name: "49 - تيميمون (Timimoun)", desk: 980, home: 1400 },
+    { code: "50", name: "50 - برج باجي مختار (Bordj Badji Mokhtar)", desk: 1130, home: 1600 },
+    { code: "51", name: "51 - أولاد جلال (Ouled Djellal)", desk: 530, home: 900 },
+    { code: "52", name: "52 - بني عباس (Beni Abbes)", desk: 980, home: 1200 },
+    { code: "53", name: "53 - عين صالح (In Salah)", desk: 1130, home: 1600 },
+    { code: "54", name: "54 - عين قزام (In Guezzam)", desk: 1130, home: 1600 },
+    { code: "55", name: "55 - تقرت (Touggourt)", desk: 680, home: 950 },
+    { code: "56", name: "56 - جانت (Djanet)", desk: 1130, home: 1600 },
+    { code: "57", name: "57 - المغير (El Meghaier)", desk: 680, home: 950 },
+    { code: "58", name: "58 - المنيعة (El Menia)", desk: 680, home: 1000 }
+  ];
+
+  const SETIF_COMMUNES = [
+    "بلدية سطيف (توصيل مجاني)",
+    "العلمة", "عين آزال", "عين ولمان", "بوقاعة", "عين الكبيرة", "صالح باي",
+    "عموشة", "بني عزيز", "بني ورتيلان", "قجال", "أولاد صابر", "مزلوق", "عين أرنات", "بلدية أخرى في سطيف"
+  ];
+
+  // Placeholder SVG images in L2M Black & Grey aesthetic until you upload your real photos
+  const PLACEHOLDER_IMG_1 = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900"><rect width="800" height="900" fill="#0d0d10"/><text x="400" y="420" fill="#d4d4d8" font-family="sans-serif" font-size="72" font-weight="900" text-anchor="middle" letter-spacing="8">L2M</text><text x="400" y="485" fill="#71717a" font-family="sans-serif" font-size="24" text-anchor="middle">الواجهة الأمامية (ارفع الصورة من لوحة التحكم)</text></svg>`);
+  const PLACEHOLDER_IMG_2 = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900"><rect width="800" height="900" fill="#09090b"/><text x="400" y="420" fill="#a1a1aa" font-family="sans-serif" font-size="60" font-weight="900" text-anchor="middle" letter-spacing="6">L2M BACK</text><text x="400" y="485" fill="#71717a" font-family="sans-serif" font-size="24" text-anchor="middle">الواجهة الخلفية (أسود سادة)</text></svg>`);
+  const PLACEHOLDER_IMG_3 = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900"><rect width="800" height="900" fill="#121215"/><text x="400" y="420" fill="#d4d4d8" font-family="sans-serif" font-size="54" font-weight="900" text-anchor="middle" letter-spacing="4">DETAILS</text><text x="400" y="485" fill="#71717a" font-family="sans-serif" font-size="24" text-anchor="middle">تفاصيل القماش والكاغول والقفازات</text></svg>`);
+
+  // الرابط السحابي الخاص بك مع Google Sheets
+  const HARDCODED_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxE9I-ISOpMSzOQ9Evfy-VY6kE9xfil-ZO6ejQXdauMs9lDuHOyAgr4eGx4HIpp_MA1/exec";
+
+  let siteConfig = {
+    scriptUrl: HARDCODED_SCRIPT_URL,
+    pin: "196300",
+    topBar: "الدفع عند الاستلام متوفر عبر ZR Express لجميع الولايات • توصيل مجاني في بلدية سطيف",
+    badge: "إصدار حصري • متوفر الآن",
+    title: "هودي L2M الأسود الفاخر",
+    subtitle: "تصميم عصري بالأسود الفحمي من قماش المولتون الثقيل، يجمع بين الأناقة والعملية.",
+    price: 3900,
+    oldPrice: 0,
+    igHandle: "L2M_DZ",
+    images: [PLACEHOLDER_IMG_1, PLACEHOLDER_IMG_2, PLACEHOLDER_IMG_3],
+    specs: [
+      "قماش مولتون شتوي ثقيل وعالي الجودة باللون الأسود الفحمي",
+      "كاغول (قناع وجه) منفصل قابل للتركيب والنزع بكل سهولة",
+      "قفازات يد قابلة للنزع والتثبيت بأزرار مخفية",
+      "شعار L2M رمادي معدني في الوسط من الأمام وظهر أسود سادة أنيق"
+    ],
+    wilayas: JSON.parse(JSON.stringify(DEFAULT_WILAYAS))
+  };
+
+  let orderMode = "retail";
+  let selectedSize = "S";
+  let deliveryType = "desk";
+
+  // ==========================================
+  // 2. INITIALIZATION & CLOUD SYNC
+  // ==========================================
+  async function initApp() {
+    const cached = localStorage.getItem("L2M_CMS_CONFIG");
+    if (cached) {
+      try {
+        const parsed = JSON.parse(cached);
+        siteConfig = { ...siteConfig, ...parsed };
+        if (!siteConfig.scriptUrl) siteConfig.scriptUrl = HARDCODED_SCRIPT_URL;
+      } catch (e) {}
+    }
+    renderStorefront();
+
+    if (siteConfig.scriptUrl) {
+      try {
+        const res = await fetch(siteConfig.scriptUrl);
+        const data = await res.json();
+        if (data.status === "success" && data.config) {
+          siteConfig = { ...siteConfig, ...data.config };
+          if (!siteConfig.scriptUrl) siteConfig.scriptUrl = HARDCODED_SCRIPT_URL;
+          localStorage.setItem("L2M_CMS_CONFIG", JSON.stringify(siteConfig));
+          renderStorefront();
+        }
+      } catch (err) {
+        console.warn("Cloud sync fetch skipped or offline:", err);
+      }
+    }
+  }
+
+  function renderStorefront() {
+    document.getElementById("topBarText").textContent = siteConfig.topBar;
+    document.getElementById("productBadge").textContent = siteConfig.badge;
+    document.getElementById("productTitle").textContent = siteConfig.title;
+    document.getElementById("productSubtitle").textContent = siteConfig.subtitle;
+    document.getElementById("displayPrice").textContent = siteConfig.price + " دج";
+
+    const oldEl = document.getElementById("displayOldPrice");
+    if (siteConfig.oldPrice && Number(siteConfig.oldPrice) > Number(siteConfig.price)) {
+      oldEl.style.display = "inline";
+      oldEl.textContent = siteConfig.oldPrice + " دج";
+    } else {
+      oldEl.style.display = "none";
+    }
+
+    const handle = (siteConfig.igHandle || "L2M_DZ").replace("@", "");
+    const igUrl = `https://instagram.com/${handle}`;
+    document.getElementById("headerIgLink").href = igUrl;
+    document.getElementById("headerIgText").textContent = "@" + handle;
+    document.getElementById("footerIgLink").href = igUrl;
+    document.getElementById("footerIgLink").textContent = "@" + handle;
+    document.getElementById("wholesaleIgDirect").href = igUrl;
+
+    const validImgs = siteConfig.images.filter(Boolean);
+    if (validImgs.length > 0) {
+      document.getElementById("mainProductImg").src = validImgs[0];
+    }
+    const thumbsEl = document.getElementById("thumbsContainer");
+    thumbsEl.innerHTML = "";
+    validImgs.forEach((src, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thumb-btn" + (idx === 0 ? " active" : "");
+      btn.innerHTML = `<img src="${src}" alt="L2M ${idx + 1}">`;
+      btn.onclick = () => {
+        document.getElementById("mainProductImg").src = src;
+        document.querySelectorAll(".thumb-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      };
+      thumbsEl.appendChild(btn);
+    });
+
+    const specsEl = document.getElementById("specsContainer");
+    specsEl.innerHTML = "";
+    siteConfig.specs.forEach(txt => {
+      const div = document.createElement("div");
+      div.className = "spec-item";
+      div.innerHTML = `<span class="spec-dot"></span><span>${txt}</span>`;
+      specsEl.appendChild(div);
+    });
+
+    const wSelect = document.getElementById("wilayaSelect");
+    const currentW = wSelect.value || "19";
+    wSelect.innerHTML = "";
+    siteConfig.wilayas.forEach(w => {
+      const opt = document.createElement("option");
+      opt.value = w.code;
+      opt.textContent = w.name;
+      wSelect.appendChild(opt);
+    });
+    wSelect.value = currentW;
+    onWilayaChange();
+  }
+
+  // ==========================================
+  // 3. ORDER CALCULATIONS & INTERACTIONS
+  // ==========================================
+  function setOrderMode(mode) {
+    orderMode = mode;
+    document.getElementById("tabRetail").classList.toggle("active", mode === "retail");
+    document.getElementById("tabWholesale").classList.toggle("active", mode === "wholesale");
+    document.getElementById("retailControls").style.display = mode === "retail" ? "block" : "none";
+    document.getElementById("retailPriceRow").style.display = mode === "retail" ? "flex" : "none";
+    document.getElementById("wholesaleControls").style.display = mode === "wholesale" ? "block" : "none";
+    document.getElementById("wholesaleIgDirect").style.display = mode === "wholesale" ? "block" : "none";
+    document.getElementById("submitBtn").textContent = mode === "retail"
+      ? "تأكيد الطلب الآن (الدفع عند الاستلام)"
+      : "إرسال طلب الجملة (سنتواصل معك بالسعر)";
+  }
+
+  function selectSize(btn, size) {
+    selectedSize = size;
+    document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+
+  function selectDeliveryType(type) {
+    deliveryType = type;
+    document.getElementById("optDesk").classList.toggle("active", type === "desk");
+    document.getElementById("optHome").classList.toggle("active", type === "home");
+    updateSummary();
+  }
+
+  function onWilayaChange() {
+    const code = document.getElementById("wilayaSelect").value;
+    const container = document.getElementById("communeFieldContainer");
+
+    if (code === "19") {
+      let opts = SETIF_COMMUNES.map(c => `<option value="${c}">${c}</option>`).join("");
+      container.innerHTML = `<select id="custCommune" onchange="updateSummary()">${opts}</select>`;
+    } else {
+      container.innerHTML = `<input type="text" id="custCommune" required placeholder="اكتب اسم البلدية" />`;
+    }
+    updateSummary();
+  }
+
+  function getDeliveryCost() {
+    const code = document.getElementById("wilayaSelect").value;
+    const wObj = siteConfig.wilayas.find(w => w.code === code) || { desk: 530, home: 750 };
+
+    if (code === "19") {
+      const communeEl = document.getElementById("custCommune");
+      if (communeEl && communeEl.value.includes("بلدية سطيف")) {
+        document.getElementById("deskPriceLabel").textContent = "مجاني";
+        document.getElementById("homePriceLabel").textContent = "مجاني";
+        return 0;
+      }
+    }
+
+    document.getElementById("deskPriceLabel").textContent = wObj.desk + " دج";
+    document.getElementById("homePriceLabel").textContent = wObj.home + " دج";
+    return deliveryType === "desk" ? Number(wObj.desk) : Number(wObj.home);
+  }
+
+  function updateSummary() {
+    const qty = Math.max(1, parseInt(document.getElementById("qtyInput").value) || 1);
+    const unitPrice = Number(siteConfig.price) || 3900;
+    const delCost = getDeliveryCost();
+    const prodTotal = qty * unitPrice;
+    const grandTotal = prodTotal + delCost;
+
+    document.getElementById("sumQty").textContent = qty;
+    document.getElementById("sumProduct").textContent = prodTotal + " دج";
+    document.getElementById("sumDelivery").textContent = delCost === 0 ? "مجاني (0 دج)" : delCost + " دج";
+    document.getElementById("sumTotal").textContent = grandTotal + " دج";
+  }
+
+  async function submitOrder(e) {
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "جاري إرسال الطلب...";
+
+    const wSelect = document.getElementById("wilayaSelect");
+    const wilayaName = wSelect.options[wSelect.selectedIndex].text;
+    const communeVal = document.getElementById("custCommune").value;
+
+    let orderPayload = {};
+    if (orderMode === "retail") {
+      const qty = Math.max(1, parseInt(document.getElementById("qtyInput").value) || 1);
+      const unitPrice = Number(siteConfig.price) || 3900;
+      const delCost = getDeliveryCost();
+      orderPayload = {
+        orderType: "تجزئة (فردي)",
+        fullName: document.getElementById("custName").value.trim(),
+        phone: document.getElementById("custPhone").value.trim(),
+        wilaya: wilayaName,
+        commune: communeVal,
+        deliveryType: deliveryType === "desk" ? "مكتب ZR Express" : "باب المنزل",
+        size: selectedSize,
+        quantity: qty,
+        productPrice: (qty * unitPrice) + " دج",
+        deliveryPrice: delCost + " دج",
+        totalPrice: (qty * unitPrice + delCost) + " دج",
+        notes: ""
+      };
+    } else {
+      orderPayload = {
+        orderType: "طلب جملة (Wholesale)",
+        fullName: document.getElementById("custName").value.trim(),
+        phone: document.getElementById("custPhone").value.trim(),
+        wilaya: wilayaName,
+        commune: communeVal,
+        deliveryType: "يُحدد مع الزبون",
+        size: "تشكيلة جملة",
+        quantity: document.getElementById("wholesaleQty").value + " قطعة",
+        productPrice: "سعر الجملة (تواصل)",
+        deliveryPrice: "-",
+        totalPrice: "يُحدد عند التواصل",
+        notes: document.getElementById("wholesaleNotes").value.trim()
+      };
+    }
+
+    try {
+      if (siteConfig.scriptUrl) {
+        await fetch(siteConfig.scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "new_order", order: orderPayload })
+        });
+      }
+      document.getElementById("successModalText").textContent = orderMode === "retail"
+        ? `تم تسجيل طلبك (${orderPayload.quantity}× هودي L2M - مقاس ${orderPayload.size}) بمجموع ${orderPayload.totalPrice}. سنتصل بك قريباً لتأكيد الشحن.`
+        : `تم استلام طلب الجملة الخاص بك (${orderPayload.quantity}). سنتواصل معك هاتفياً لتزويدك بعرض أسعار الجملة الخاص بالتجار.`;
+      document.getElementById("successModal").classList.add("open");
+      document.getElementById("orderForm").reset();
+      onWilayaChange();
+    } catch (err) {
+      alert("حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى أو التواصل عبر إنستغرام @L2M_DZ");
+    } finally {
+      btn.disabled = false;
+      setOrderMode(orderMode);
+    }
+  }
+
+  // ==========================================
+  // 4. SECRET ADMIN PANEL (HIDDEN TRIGGER & CMS)
+  // ==========================================
+  let clickCount = 0;
+  let clickTimer = null;
+  document.getElementById("secretTrigger").addEventListener("click", () => {
+    clickCount++;
+    clearTimeout(clickTimer);
+    if (clickCount >= 5) {
+      clickCount = 0;
+      openPinModal();
+    } else {
+      clickTimer = setTimeout(() => { clickCount = 0; }, 1500);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey && e.shiftKey && (e.key === "L" || e.key === "l")) {
+      e.preventDefault();
+      openPinModal();
+    }
+  });
+
+  function openPinModal() {
+    document.getElementById("pinInput").value = "";
+    document.getElementById("pinError").textContent = "";
+    document.getElementById("pinModal").classList.add("open");
+    setTimeout(() => document.getElementById("pinInput").focus(), 100);
+  }
+
+  function verifyPin() {
+    const entered = document.getElementById("pinInput").value.trim();
+    if (entered === String(siteConfig.pin)) {
+      closeModal("pinModal");
+      openAdminCMS();
+    } else {
+      document.getElementById("pinError").textContent = "الرمز السري غير صحيح!";
+    }
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  function openAdminCMS() {
+    document.getElementById("admScriptUrl").value = siteConfig.scriptUrl || HARDCODED_SCRIPT_URL;
+    document.getElementById("admTopBar").value = siteConfig.topBar;
+    document.getElementById("admBadge").value = siteConfig.badge;
+    document.getElementById("admTitle").value = siteConfig.title;
+    document.getElementById("admIgHandle").value = siteConfig.igHandle;
+    document.getElementById("admSubtitle").value = siteConfig.subtitle;
+    document.getElementById("admPrice").value = siteConfig.price;
+    document.getElementById("admOldPrice").value = siteConfig.oldPrice || 0;
+    document.getElementById("admNewPin").value = "";
+    document.getElementById("adminStatus").textContent = "";
+
+    renderAdminImages();
+    renderAdminSpecs();
+
+    const wPick = document.getElementById("admWilayaPick");
+    wPick.innerHTML = "";
+    siteConfig.wilayas.forEach(w => {
+      const opt = document.createElement("option");
+      opt.value = w.code;
+      opt.textContent = w.name;
+      wPick.appendChild(opt);
+    });
+    loadAdminWilayaRate();
+
+    document.getElementById("adminModal").classList.add("open");
+  }
+
+  function renderAdminImages() {
+    const list = document.getElementById("admImagesList");
+    list.innerHTML = "";
+    const labels = ["الصورة الرئيسية (الأمام)", "الصورة الثانية (الخلف)", "الصورة الثالثة (التفاصيل)"];
+    for (let i = 0; i < 3; i++) {
+      const src = siteConfig.images[i] || PLACEHOLDER_IMG_1;
+      const row = document.createElement("div");
+      row.className = "img-upload-row";
+      row.innerHTML = `
+        <img id="admPreview_${i}" src="${src}" alt="Preview ${i+1}">
+        <div>
+          <strong style="font-size:0.85rem; display:block;">${labels[i]}</strong>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, ${i})" style="padding:6px; font-size:0.8rem;" />
+        </div>
+        <span id="uploadState_${i}" style="font-size:0.78rem; color:var(--text-secondary);">جاهز</span>
+      `;
+      list.appendChild(row);
+    }
+  }
+
+  async function handleImageUpload(event, index) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const stateEl = document.getElementById(`uploadState_${index}`);
+    const scriptUrl = document.getElementById("admScriptUrl").value.trim() || siteConfig.scriptUrl;
+
+    if (!scriptUrl) {
+      alert("يرجى وضع رابط Google Apps Script في الخانة رقم 1 أولاً حتى يتم رفع الصورة سحابياً ويراها الجميع!");
+      return;
+    }
+
+    stateEl.textContent = "جاري الرفع...";
+    stateEl.style.color = "#facc15";
+
+    const compressedBase64 = await compressImage(file, 1000, 0.85);
+    document.getElementById(`admPreview_${index}`).src = compressedBase64;
+
+    try {
+      const res = await fetch(scriptUrl, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "upload_image",
+          base64: compressedBase64,
+          mimeType: "image/jpeg",
+          fileName: `L2M_hoodie_${index + 1}_${Date.now()}.jpg`
+        })
+      });
+      const data = await res.json();
+      if (data.status === "success" && data.url) {
+        siteConfig.images[index] = data.url;
+        document.getElementById(`admPreview_${index}`).src = data.url;
+        stateEl.textContent = "تم الرفع ✓";
+        stateEl.style.color = "#22c55e";
+      } else {
+        throw new Error(data.message || "Upload failed");
+      }
+    } catch (err) {
+      stateEl.textContent = "فشل الرفع!";
+      stateEl.style.color = "#ef4444";
+      alert("تأكد من أن Google Apps Script منشور بصلاحية Anyone.");
+    }
+  }
+
+  function compressImage(file, maxWidth, quality) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let w = img.width, h = img.height;
+          if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderAdminSpecs() {
+    const container = document.getElementById("admSpecsList");
+    container.innerHTML = "";
+    siteConfig.specs.forEach((spec, idx) => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex; gap:8px; margin-bottom:8px;";
+      row.innerHTML = `
+        <input type="text" class="adm-spec-input" value="${spec.replace(/"/g, '&quot;')}" />
+        <button type="button" class="btn-sm btn-danger" onclick="removeAdminSpec(${idx})">حذف</button>
+      `;
+      container.appendChild(row);
+    });
+  }
+
+  function addAdminSpec() {
+    syncSpecsFromInputs();
+    siteConfig.specs.push("ميزة جديدة للهودي");
+    renderAdminSpecs();
+  }
+
+  function removeAdminSpec(idx) {
+    syncSpecsFromInputs();
+    siteConfig.specs.splice(idx, 1);
+    renderAdminSpecs();
+  }
+
+  function syncSpecsFromInputs() {
+    const inputs = document.querySelectorAll(".adm-spec-input");
+    siteConfig.specs = Array.from(inputs).map(i => i.value.trim()).filter(Boolean);
+  }
+
+  function loadAdminWilayaRate() {
+    const code = document.getElementById("admWilayaPick").value;
+    const w = siteConfig.wilayas.find(item => item.code === code);
+    if (w) {
+      document.getElementById("admDeskRate").value = w.desk;
+      document.getElementById("admHomeRate").value = w.home;
+    }
+  }
+
+  function applyAdminWilayaRate() {
+    const code = document.getElementById("admWilayaPick").value;
+    const w = siteConfig.wilayas.find(item => item.code === code);
+    if (w) {
+      w.desk = Number(document.getElementById("admDeskRate").value) || 0;
+      w.home = Number(document.getElementById("admHomeRate").value) || 0;
+      document.getElementById("adminStatus").style.color = "#22c55e";
+      document.getElementById("adminStatus").textContent = `تم تحديث سعر ${w.name} مؤقتاً — اضغط "حفظ ونشر" بالأسفل لتطبيقه للجميع.`;
+    }
+  }
+
+  async function saveAndPublishConfig() {
+    const btn = document.getElementById("saveAllBtn");
+    const statusEl = document.getElementById("adminStatus");
+    btn.disabled = true;
+    statusEl.style.color = "#facc15";
+    statusEl.textContent = "جاري حفظ التعديلات ونشرها لجميع الزوار...";
+
+    syncSpecsFromInputs();
+
+    siteConfig.scriptUrl = document.getElementById("admScriptUrl").value.trim() || HARDCODED_SCRIPT_URL;
+    siteConfig.topBar = document.getElementById("admTopBar").value.trim();
+    siteConfig.badge = document.getElementById("admBadge").value.trim();
+    siteConfig.title = document.getElementById("admTitle").value.trim();
+    siteConfig.igHandle = document.getElementById("admIgHandle").value.trim().replace("@", "");
+    siteConfig.subtitle = document.getElementById("admSubtitle").value.trim();
+    siteConfig.price = Number(document.getElementById("admPrice").value) || 3900;
+    siteConfig.oldPrice = Number(document.getElementById("admOldPrice").value) || 0;
+
+    const newPin = document.getElementById("admNewPin").value.trim();
+    if (newPin.length >= 4) {
+      siteConfig.pin = newPin;
+    }
+
+    localStorage.setItem("L2M_CMS_CONFIG", JSON.stringify(siteConfig));
+    renderStorefront();
+
+    if (siteConfig.scriptUrl) {
+      try {
+        const res = await fetch(siteConfig.scriptUrl, {
+          method: "POST",
+          body: JSON.stringify({ action: "save_config", config: siteConfig })
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+          statusEl.style.color = "#22c55e";
+          statusEl.textContent = "✓ تم الحفظ والنشر بنجاح! جميع الزوار يرون التعديلات والصور الآن.";
+        } else {
+          throw new Error(data.message);
+        }
+      } catch (err) {
+        statusEl.style.color = "#ef4444";
+        statusEl.textContent = "تم الحفظ محلياً، لكن تعذر النشر السحابي. تأكد من صحة رابط Apps Script.";
+      }
+    } else {
+      statusEl.style.color = "#facc15";
+      statusEl.textContent = "تم الحفظ على جهازك فقط. أضف رابط Google Apps Script في الأعلى ليراه باقي الزوار.";
+    }
+
+    btn.disabled = false;
+  }
+
+  initApp();
+</script>
+</body>
+</html>
